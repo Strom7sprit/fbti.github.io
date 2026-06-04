@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>F.B.T.I. 垂钓人格鱼鉴 | 10题深度测出你的鱼格</title>
+    <style>
+        :root {
+            --bg-deep: #0a1628;
+            --bg-water: #0d2137;
+            --freshwater: #2e8b57;
+            --freshwater-light: #3cb371;
+            --saltwater: #1e5a8a;
+            --saltwater-light: #2980b9;
+            --card-bg: #fefaf3;
+            --card-bg-warm: #fffdf7;
+            --text-dark: #2c2416;
+            --text-medium: #5c4e33;
+            --text-light: #8a7a5e;
+            --accent-gold: #d4a43b;
+            --accent-orange: #e07830;
+            --accent-red: #c0392b;
+            --tag-freshwater: #27ae60;
+            --tag-saltwater: #2980b9;
+            --tag-active: #e67e22;
+            --tag-defensive: #8e44ad;
+            --tag-upper: #f39c12;
+            --tag-bottom: #6c4f3d;
+            --tag-social: #2ecc71;
+            --tag-solo: #7f8c8d;
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.25);
+            --shadow-button: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 40px rgba(212, 164, 59, 0.3);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: var(--bg-deep);
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(30, 90, 138, 0.35) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(46, 139, 87, 0.2) 0%, transparent 55%),
+                radial-gradient(ellipse at 20% 70%, rgba(30, 90, 138, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 90%, rgba(10, 22, 40, 1) 0%, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 300px;
+            background: radial-gradient(ellipse, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: shimmer 8s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.15);
+            }
+        }
+
+        .wave-decoration {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 30px,
+                    rgba(255, 255, 255, 0.015) 30px,
+                    rgba(255, 255, 255, 0.015) 32px);
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            min-height: 560px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px 24px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+        .card.freshwater-accent::after {
+            background: linear-gradient(90deg, var(--freshwater), var(--freshwater-light));
+        }
+        .card.saltwater-accent::after {
+            background: linear-gradient(90deg, var(--saltwater), var(--saltwater-light));
+        }
+        .card.neutral-accent::after {
+            background: linear-gradient(90deg, #d4a43b, #e8c56d);
+        }
+
+        /* 封面 */
+        .cover {
+            text-align: center;
+            padding: 36px 24px 32px;
+        }
+        .cover-icon {
+            font-size: 64px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+        .cover-badge {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #f0c060;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .cover-title {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+        .cover-title .fbti {
+            color: #c07820;
+        }
+        .cover-subtitle {
+            font-size: 20px;
+            font-weight: 700;
+            color: #3d3020;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .cover-desc {
+            font-size: 13px;
+            color: #8a7a5e;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .cover-features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .cover-feature {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #6b5d44;
+            font-weight: 500;
+        }
+        .cover-feature span {
+            font-size: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #d4a43b, #c07820);
+            color: #fff;
+            box-shadow: var(--shadow-button);
+            font-size: 18px;
+            padding: 15px 50px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+        .btn-primary:active {
+            transform: scale(0.96);
+            transition: 0.1s;
+        }
+
+        /* 题目 */
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .quiz-logo {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #b8781a;
+        }
+        .quiz-progress-text {
+            font-size: 12px;
+            color: #8a7a5e;
+            font-weight: 600;
+        }
+        .progress-bar-outer {
+            width: 100%;
+            height: 6px;
+            background: #e8dfd0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, #d4a43b, #e07830);
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+        .question-label {
+            display: inline-block;
+            background: #f5efe0;
+            color: #8a6d3b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .question-text {
+            font-size: 19px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 16px;
+            background: #fffdf7;
+            border: 2px solid #e8dfd0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            outline: none;
+        }
+        .option-btn:hover {
+            border-color: #d4a43b;
+            background: #fff9ee;
+            box-shadow: 0 4px 16px rgba(180, 120, 30, 0.12);
+            transform: translateX(3px);
+        }
+        .option-btn:active {
+            transform: scale(0.97);
+            transition: 0.1s;
+            background: #fff3d6;
+            border-color: #c07820;
+        }
+        .option-btn.selected-flash {
+            border-color: #c07820 !important;
+            background: #fff3d6 !important;
+            box-shadow: 0 0 0 4px rgba(200, 120, 30, 0.2) !important;
+            animation: pulseFlash 0.3s ease-out;
+        }
+        @keyframes pulseFlash {
+            0% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(0.96);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .option-icon {
+            font-size: 34px;
+            flex-shrink: 0;
+            width: 44px;
+            text-align: center;
+        }
+        .option-content {
+            flex: 1;
+        }
+        .option-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c2416;
+            margin-bottom: 2px;
+        }
+        .option-desc {
+            font-size: 11px;
+            color: #8a7a5e;
+            line-height: 1.4;
+        }
+        .option-letter {
+            font-size: 11px;
+            font-weight: 800;
+            color: #b8781a;
+            background: #fdf3e0;
+            padding: 4px 10px;
+            border-radius: 12px;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+
+        /* 结果 */
+        .result-card {
+            text-align: center;
+            padding: 30px 20px 24px;
+            animation: resultAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes resultAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .result-emoji {
+            font-size: 80px;
+            display: inline-block;
+            animation: float 2.5s ease-in-out infinite;
+            margin-bottom: 4px;
+        }
+        .result-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            padding: 5px 14px;
+            border-radius: 16px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .badge-freshwater {
+            background: #d5f5e3;
+            color: #1e7e34;
+        }
+        .badge-saltwater {
+            background: #d6eaf8;
+            color: #1a5276;
+        }
+        .result-fish-name {
+            font-size: 32px;
+            font-weight: 900;
+            color: #1a1a1a;
+            letter-spacing: 2px;
+            margin-bottom: 2px;
+        }
+        .result-nickname {
+            font-size: 16px;
+            font-weight: 600;
+            color: #8a6d3b;
+            margin-bottom: 16px;
+        }
+        .type-code-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .type-code-tag {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: #fff;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        .type-code-tag::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -20px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #5c4e33;
+            white-space: nowrap;
+            letter-spacing: 0;
+        }
+        .tag-F {
+            background: var(--tag-freshwater);
+        }
+        .tag-S {
+            background: var(--tag-saltwater);
+        }
+        .tag-A {
+            background: var(--tag-active);
+        }
+        .tag-D {
+            background: var(--tag-defensive);
+        }
+        .tag-U {
+            background: var(--tag-upper);
+        }
+        .tag-B {
+            background: var(--tag-bottom);
+        }
+        .tag-E {
+            background: var(--tag-social);
+        }
+        .tag-I {
+            background: var(--tag-solo);
+        }
+
+        .result-description {
+            background: #fdfaf3;
+            border-radius: var(--radius-md);
+            padding: 18px 16px;
+            margin-bottom: 16px;
+            text-align: left;
+            font-size: 14px;
+            color: #4a3d28;
+            line-height: 1.7;
+            border-left: 3px solid #d4a43b;
+        }
+        .result-quote {
+            display: inline-block;
+            background: #fef5e7;
+            color: #a07020;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+        .result-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-share {
+            background: #25b960;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+        .btn-share:hover {
+            background: #1da04f;
+            box-shadow: 0 4px 20px rgba(37, 185, 96, 0.35);
+            transform: translateY(-2px);
+        }
+        .btn-share:active {
+            transform: scale(0.95);
+        }
+        .btn-retry {
+            background: #fff;
+            border: 2px solid #d4a43b;
+            color: #8a6d3b;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+        .btn-retry:hover {
+            background: #fff9ee;
+            border-color: #b8781a;
+            color: #6b4d20;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1a1a1a;
+            color: #f0c060;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            z-index: 999;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .fade-enter {
+            animation: fadeSlideIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 维度提示小标签 */
+        .dimension-hint {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            color: #a08050;
+            background: #fdf6ed;
+            padding: 3px 10px;
+            border-radius: 10px;
+            letter-spacing: 1px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        /* 响应式 */
+        @media (max-width: 400px) {
+            .card {
+                padding: 20px 16px 18px;
+                border-radius: var(--radius-md);
+            }
+            .cover-title {
+                font-size: 30px;
+            }
+            .cover-subtitle {
+                font-size: 17px;
+            }
+            .question-text {
+                font-size: 16px;
+            }
+            .option-btn {
+                padding: 13px 10px;
+                gap: 8px;
+            }
+            .option-icon {
+                font-size: 26px;
+                width: 34px;
+            }
+            .option-title {
+                font-size: 13px;
+            }
+            .option-desc {
+                font-size: 10px;
+            }
+            .result-fish-name {
+                font-size: 26px;
+            }
+            .result-emoji {
+                font-size: 60px;
+            }
+            .type-code-tag {
+                width: 42px;
+                height: 42px;
+                font-size: 15px;
+            }
+            .type-code-tag::after {
+                font-size: 9px;
+                bottom: -17px;
+            }
+            .type-code-row {
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wave-decoration"></div>
+    <div class="toast" id="toast">✅ 已复制分享文案</div>
+    <div class="app-container" id="appContainer"></div>
+
+    <script>
+        (function() {
+            // ==================== 10道题目 ====================
+            const questions = [
+                {
+                    id: 1,
+                    dimension: '水域偏好',
+                    dimensionKey: 'water',
+                    question: '你心中最向往的钓鱼画面是？',
+                    options: [
+                        { letter: 'F', icon: '🏞️', title: '淡水·湖库河流',
+                            desc: '青山绿水间的静谧水库，或蜿蜒野河，听着虫鸣鸟叫，享受那份从容。' },
+                        { letter: 'S', icon: '🌊', title: '海水·蔚蓝深海',
+                            desc: '一望无际的蔚蓝大海，船钓激情澎湃，感受深海巨物的蛮横拉力。' }
+                    ]
+                },
+                {
+                    id: 2,
+                    dimension: '作钓风格',
+                    dimensionKey: 'style',
+                    question: '哪种上鱼方式能让你肾上腺素飙升？',
+                    options: [
+                        { letter: 'A', icon: '⚡', title: '主动进攻·人找鱼',
+                            desc: '频繁抛投、搜索、逗引，享受截口瞬间触电般的手感，主动出击才是王道。' },
+                        { letter: 'D', icon: '🧘', title: '防守等待·鱼找人',
+                            desc: '打好重窝调好漂，静静等待沉稳有力的一口黑漂，坚信守得云开见月明。' }
+                    ]
+                },
+                {
+                    id: 3,
+                    dimension: '水层偏好',
+                    dimensionKey: 'layer',
+                    question: '你最喜欢钓哪个水层的鱼？',
+                    options: [
+                        { letter: 'U', icon: '🎯', title: '中上层·水面激情',
+                            desc: '水面炸水、截口、浮漂点动跳舞，充满视觉冲击的中上层激情与快节奏。' },
+                        { letter: 'B', icon: '⚓', title: '底层·深沉巨物',
+                            desc: '重铅到底钓钝抓死口，期待那种连竿尖都拉弯、闷声拖走的厚重感。' }
+                    ]
+                },
+                {
+                    id: 4,
+                    dimension: '社交模式',
+                    dimensionKey: 'social',
+                    question: '你更倾向于哪种钓鱼模式？',
+                    options: [
+                        { letter: 'E', icon: '👥', title: '结伴同乐·钓友相伴',
+                            desc: '和三五钓友一起吹牛打屁，互相抄网点烟，就算空军也欢乐无边。' },
+                        { letter: 'I', icon: '🧍', title: '独行侠客·一人一竿',
+                            desc: '独享一片宁静与山水对话，连上巨物都憋着不喊，默默入护深藏功与名。' }
+                    ]
+                },
+                {
+                    id: 5,
+                    dimension: '水域偏好',
+                    dimensionKey: 'water',
+                    question: '如果只能选一种饵料类型，你更偏爱？',
+                    options: [
+                        { letter: 'F', icon: '🌽', title: '天然谷物饵',
+                            desc: '玉米、麦粒、红薯等天然饵料，散发谷物清香，专攻淡水大物。' },
+                        { letter: 'S', icon: '🦐', title: '海鲜荤饵',
+                            desc: '虾肉、鱿鱼、沙蚕等海鲜饵，带着大海的咸腥味，引海水鱼疯狂。' }
+                    ]
+                },
+                {
+                    id: 6,
+                    dimension: '作钓风格',
+                    dimensionKey: 'style',
+                    question: '到了陌生钓点，你的第一反应是？',
+                    options: [
+                        { letter: 'A', icon: '🏃', title: '立刻组装装备开干',
+                            desc: '边走边试，主动搜索鱼群踪迹，用高频抛投快速摸清水下情况。' },
+                        { letter: 'D', icon: '🔍', title: '先观察再布阵',
+                            desc: '仔细观察地形、水流和风向，选好黄金钓位，打好窝再从容下竿。' }
+                    ]
+                },
+                {
+                    id: 7,
+                    dimension: '水层偏好',
+                    dimensionKey: 'layer',
+                    question: '哪种情况更让你心跳加速？',
+                    options: [
+                        { letter: 'U', icon: '💥', title: '水面炸开锅了',
+                            desc: '看到远处水面有鱼打水、炸水花，饵鱼乱跳，掠食者在疯狂追捕。' },
+                        { letter: 'B', icon: '📟', title: '探鱼器显示巨影',
+                            desc: '探鱼器屏幕底部出现一个巨大的影子，缓缓移动，深藏不露的庞然大物。' }
+                    ]
+                },
+                {
+                    id: 8,
+                    dimension: '社交模式',
+                    dimensionKey: 'social',
+                    question: '中了一条巨物的那一刻，你更想？',
+                    options: [
+                        { letter: 'E', icon: '📣', title: '大喊"快来帮忙抄网！"',
+                            desc: '激动地呼唤钓友，分享搏鱼的每一个瞬间，让所有人都来见证这高光时刻。' },
+                        { letter: 'I', icon: '🤫', title: '冷静控鱼默默溜翻',
+                            desc: '表面波澜不惊，内心翻江倒海，独自享受这场与巨物的一对一较量。' }
+                    ]
+                },
+                {
+                    id: 9,
+                    dimension: '水域偏好',
+                    dimensionKey: 'water',
+                    question: '看到哪种钓鱼视频最能让你反复观看？',
+                    options: [
+                        { letter: 'F', icon: '📺', title: '水库巨物上岸实录',
+                            desc: '看到水库大坝边一条米级青鱼或大鲤鱼被慢慢溜翻、抄上岸的震撼全过程。' },
+                        { letter: 'S', icon: '🎬', title: '深海铁板热血混剪',
+                            desc: '金枪鱼、GT等深海猛兽咬钩后疯狂出线，铁板抽到手臂发抖的热血场面。' }
+                    ]
+                },
+                {
+                    id: 10,
+                    dimension: '作钓风格',
+                    dimensionKey: 'style',
+                    question: '鱼口不好的时候，你通常会怎么做？',
+                    options: [
+                        { letter: 'A', icon: '🔄', title: '不断变换策略',
+                            desc: '换饵、换标点、换水层、换钓法，不停尝试直到找到鱼开口的密码。' },
+                        { letter: 'D', icon: '🪑', title: '补窝耐心坚守',
+                            desc: '补一勺窝料，微调线组灵敏度，坚信再等一会儿就会有那沉稳的一口。' }
+                    ]
+                }
+            ];
+
+            // ==================== 16种鱼的结果数据 ====================
+            const fishResults = {
+                'F-A-U-E': {
+                    fishName: '翘嘴',
+                    nickname: '水面暴君',
+                    emoji: '🐟',
+                    waterType: 'freshwater',
+                    waterLabel: '淡水',
+                    description: '你就是凌晨4点起来打"早口"的典范。像成群结队炸水的翘嘴，享受拉网搜捕的快感。你手机里全是钓友群，呼朋引伴的速度比饵料下水还快。看到炸水就手抖，没口就换个标点继续抽，永不言弃的水面猎手。',
+                    quote: '没口？那就换个标点继续抽！'
+                },
+                'F-A-U-I': {
+                    fishName: '黑鱼',
+                    nickname: '雷强独行侠',
+                    emoji: '🐟',
+                    waterType: 'freshwater',
+                    waterLabel: '淡水',
+                    description: '你是暴力美学的代表，像躲在重障区里的黑鱼，只对最刺激的"雷蛙"炸水感兴趣。不屑于钓小鱼，独自拖着雷强竿，专攻最蛮横的"老黑"。哪怕被咬断线也要享受那"嘣"的一声，独来独往的重障杀手。',
+                    quote: '嘣！那一声炸水，值了。'
+                },
+                'F-A-B-E': {
+                    fishName: '鲫鱼',
+                    nickname: '黄金频率王',
+                    emoji: '🐟',
+                    waterType: 'freshwater',
+                    waterLabel: '淡水',
+                    description: '你就像养殖塘里抢食的工程鲫，永远在打频率，到底就逗一下再提竿。你享受连杆双飞的快感，身边总有钓友互相掐鱼、帮忙挡针。你的节奏感无人能敌，是岸边的"无情的上鱼机器"。',
+                    quote: '又一对儿！今天的线组搭配绝了。'
+                },
+                'F-A-B-I': {
+                    fishName: '鳡鱼',
+                    nickname: '淡水霸王',
+                    emoji: '🦈',
+                    waterType: 'freshwater',
+                    waterLabel: '淡水',
+                    description: '你是独来独往的顶级掠食者"水老虎"。不喜欢凑热闹，专门在深水区来回巡弋寻找大鱼的踪迹。你一出手就是精准打击，只追求断线跑鱼的遗憾和那条传说中的米级巨物。孤高的淡水之王。',
+                    quote: '要么不开口，开口就切你线。'
+                },
+                'F-D-U-E': {
+                    fishName: '草鱼',
+                    nickname: '佛系素食家',
+                    emoji: '🐟',
+                    waterType: 'freshwater',
+                    waterLabel: '淡水',
+                    description: '你如草鱼般温和，喜欢打个大窝挂上玉米，和朋友们在岸边排排坐聊天喝茶等黑漂。你信奉"愿者上钩"，上鱼时悠然自得，不上鱼时享受风景。哪怕漂一动不动，你也能稳坐一天，真正的佛系钓手。',
+                    quote: '漂不动？那看看风景也好。'
+                },
+                'F-D-U-I': {
+                    fishName: '鳊鱼',
+                    nickname: '游走狙击手',
+                    emoji: '🐟',
+                    waterType: 'freshwater',
+                    waterLabel: '淡水',
+                    description: '你像鳊鱼一样活动在中上层，看似随和其实很挑窝料。你总是一个人在不同水层来回找鱼，人狠话不多，上鱼了也面无表情。别人看你像在发呆，其实你已经默默地找到了鱼路，低调的高手。',
+                    quote: '不说话，鱼已经在护里了。'
+                },
+                'F-D-B-E': {
+                    fishName: '鲤鱼',
+                    nickname: '化氏老滑鱼',
+                    emoji: '🐟',
+                    waterType: 'freshwater',
+                    waterLabel: '淡水',
+                    description: '你就是那条在水底拱食、狡猾无比的鲤鱼。性格稳重喜欢重窝死守，身后还跟着一群小伙伴。你擅长与鱼博弈，脱钩跑鱼是常事，但每次"大弯弓"都能让你成为整条河岸最靓的仔。',
+                    quote: '大弯弓！这次看你往哪跑！'
+                },
+                'F-D-B-I': {
+                    fishName: '青鱼',
+                    nickname: '潜水艇猎手',
+                    emoji: '🐟',
+                    waterType: 'freshwater',
+                    waterLabel: '淡水',
+                    description: '你像深藏不露的大青鱼，偏爱大坝深潭等安静角落。你耐得住寂寞，哪怕守一整天毫无动静也坚信下一竿就是巨物。你是传说中的"库钓神秘人"，不发渔获则已，一发就是螺丝青上岸震动全群。',
+                    quote: '守得住寂寞，才钓得到巨物。'
+                },
+                'S-A-U-E': {
+                    fishName: '金枪鱼',
+                    nickname: '深海拉力团',
+                    emoji: '🐟',
+                    waterType: 'saltwater',
+                    waterLabel: '海水',
+                    description: '你是天生的远洋战士，像暴风雨中追击饵鱼群的金枪鱼。你和姐妹们一起船钓，享受铁板抽到手抽筋的暴力拉扯。你的人生巅峰就是大家喊着号子一起飞鱼的那一刻，热血沸腾。',
+                    quote: '姐妹们一起飞鱼！燃起来了！'
+                },
+                'S-A-U-I': {
+                    fishName: '鬼头刀',
+                    nickname: '炫彩独行侠',
+                    emoji: '🐠',
+                    waterType: 'saltwater',
+                    waterLabel: '海水',
+                    description: '你颜值高速度快，像一条在洋面上独自跃起闪着荧光的鬼头刀。作风凶悍喜欢单挑大物，追求在海面上独自搏斗的浪漫，身后留下的只有一片被切的水线。炫目而危险的海上独狼。',
+                    quote: '一个人，一条船，一片海。'
+                },
+                'S-A-B-E': {
+                    fishName: '花鲈',
+                    nickname: '礁石破风手',
+                    emoji: '🐟',
+                    waterType: 'saltwater',
+                    waterLabel: '海水',
+                    description: '你像在礁石区成群伏击小鱼的海鲈鱼，喜欢在潮水涌动时和钓友们一起出击。你们互报鱼情比谁先中鱼，你那根根直竖的背鳍就像你那颗永不服输的好胜心。',
+                    quote: '潮水来了，姐妹们冲！'
+                },
+                'S-A-B-I': {
+                    fishName: '石斑',
+                    nickname: '深海伏击者',
+                    emoji: '🐡',
+                    waterType: 'saltwater',
+                    waterLabel: '海水',
+                    description: '你是独居在海底礁石缝隙里的石斑鱼，霸悍而沉稳。只相信自己的判断，专攻复杂结构区用重型装备硬拔。你吞钩的瞬间就是一场与地球拔河的真正较量，蛮不讲理的力量型选手。',
+                    quote: '咬钩了就别想跑，硬拔！'
+                },
+                'S-D-U-E': {
+                    fishName: '梭鱼',
+                    nickname: '潮流观察家',
+                    emoji: '🐟',
+                    waterType: 'saltwater',
+                    waterLabel: '海水',
+                    description: '你如同迎着海流守候的梭鱼群，享受着用轻装备随流而钓的乐趣。你和朋友并排站在堤坝上吹着海风，用一串串阿波漂等待那轻巧的顿口，比拼谁先发现那支箭一样的咬讯。',
+                    quote: '阿波沉了一下！你看到了吗？'
+                },
+                'S-D-U-I': {
+                    fishName: '带鱼',
+                    nickname: '夜行刀客',
+                    emoji: '🐟',
+                    waterType: 'saltwater',
+                    waterLabel: '海水',
+                    description: '你就像立泳在深水、在夜间发出寒光的带鱼。享受一个人夜钓的宁静，只凭手感等待那微微一颤的电击感。你是真正的"孤独美食家"，月光下的每一次提竿都是对耐性的最高奖赏。',
+                    quote: '月光、海风、微微那一口。'
+                },
+                'S-D-B-E': {
+                    fishName: '黑鲷',
+                    nickname: '精口大师团',
+                    emoji: '🐟',
+                    waterType: 'saltwater',
+                    waterLabel: '海水',
+                    description: '你聪明又谨慎，是海底那群体型不大却极度挑食的黑鲷。沉迷于精细调漂、研究各种粉饵粘度的"黑鲷艺术"。你和朋友打窝引来的鱼却只吃你那个钩，比的就是谁更精明。',
+                    quote: '饵料状态差一点点都不行。'
+                },
+                'S-D-B-I': {
+                    fishName: '真鲷',
+                    nickname: '深海红宝石',
+                    emoji: '🐟',
+                    waterType: 'saltwater',
+                    waterLabel: '海水',
+                    description: '你像那条在深海砂泥底独自游弋的真鲷，高贵而珍稀。钟情于慢摇铁板或精细钓法，享受一个人出海或独钓的纯粹。你的每一次露面都像一块水下的红宝石，惊艳而罕见。',
+                    quote: '稀有的，才值得等待。'
+                }
+            };
+
+            const allTagLabels = {
+                'F': '淡水派',
+                'S': '海水派',
+                'A': '主动进攻',
+                'D': '防守等待',
+                'U': '中上层',
+                'B': '底层',
+                'E': '结伴同乐',
+                'I': '独行侠客'
+            };
+
+            // ==================== 状态管理 ====================
+            let currentQuestionIndex = 0;
+            let answers = [];
+
+            const appContainer = document.getElementById('appContainer');
+            const toast = document.getElementById('toast');
+            let toastTimer = null;
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2200);
+            }
+
+            // ==================== 渲染函数 ====================
+            function renderCover() {
+                currentQuestionIndex = 0;
+                answers = [];
+                appContainer.innerHTML = `
+                    <div class="card neutral-accent fade-enter">
+                        <div class="cover">
+                            <div class="cover-icon">🎣</div>
+                            <div class="cover-badge">钓鱼人专属 · 10题深度版</div>
+                            <h1 class="cover-title"><span class="fbti">F.B.T.I.</span></h1>
+                            <p class="cover-subtitle">垂钓人格鱼鉴</p>
+                            <p class="cover-desc">10道灵魂钓鱼场景题<br>覆盖4个维度 · 深度解析<br>测出你的"鱼格"密码<br>找到属于你的那条真命天鱼</p>
+                            <div class="cover-features">
+                                <div class="cover-feature"><span>🧠</span> 4个维度</div>
+                                <div class="cover-feature"><span>📝</span> 10道精选题</div>
+                                <div class="cover-feature"><span>🐟</span> 16种鱼格</div>
+                            </div>
+                            <button class="btn btn-primary" id="btnStart">
+                                🎣 开始测试
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('btnStart').addEventListener('click', () => {
+                    currentQuestionIndex = 0;
+                    answers = [];
+                    renderQuestion(0);
+                });
+            }
+
+            function renderQuestion(index) {
+                if (index >= questions.length) {
+                    showResult();
+                    return;
+                }
+                const q = questions[index];
+                const progressPercent = Math.round((index / questions.length) * 100);
+                appContainer.innerHTML = `
+                    <div class="card neutral-accent fade-enter">
+                        <div class="quiz-header">
+                            <span class="quiz-logo">🎣 F.B.T.I.</span>
+                            <span class="quiz-progress-text">第 ${index + 1} / ${questions.length} 题</span>
+                        </div>
+                        <div class="progress-bar-outer">
+                            <div class="progress-bar-inner" style="width: ${progressPercent}%;"></div>
+                        </div>
+                        <span class="question-label">${q.dimension}</span>
+                        <span class="dimension-hint">第${index+1}题</span>
+                        <p class="question-text">${q.question}</p>
+                        <div class="options-list">
+                            ${q.options.map((opt, optIndex) => `
+                                <button class="option-btn" data-letter="${opt.letter}" data-dimension="${q.dimensionKey}">
+                                    <span class="option-icon">${opt.icon}</span>
+                                    <span class="option-content">
+                                        <span class="option-title">${opt.title}</span>
+                                        <span class="option-desc">${opt.desc}</span>
+                                    </span>
+                                    <span class="option-letter">${opt.letter}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+
+                const optionBtns = appContainer.querySelectorAll('.option-btn');
+                optionBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const letter = this.getAttribute('data-letter');
+                        const dimensionKey = this.getAttribute('data-dimension');
+                        this.classList.add('selected-flash');
+                        answers.push({ dimensionKey, letter });
+                        setTimeout(() => {
+                            currentQuestionIndex++;
+                            if (currentQuestionIndex < questions.length) {
+                                renderQuestion(currentQuestionIndex);
+                                setTimeout(() => {
+                                    const pb = appContainer.querySelector('.progress-bar-inner');
+                                    if (pb) {
+                                        pb.style.width = Math.round((currentQuestionIndex / questions
+                                            .length) * 100) + '%';
+                                    }
+                                }, 60);
+                            } else {
+                                showResult();
+                            }
+                        }, 380);
+                    });
+                });
+
+                setTimeout(() => {
+                    const pb = appContainer.querySelector('.progress-bar-inner');
+                    if (pb) {
+                        pb.style.width = Math.round(((index + 1) / questions.length) * 100) + '%';
+                    }
+                }, 80);
+            }
+
+            function computeFinalCode() {
+                const dimensionVotes = {
+                    'water': { 'F': 0, 'S': 0 },
+                    'style': { 'A': 0, 'D': 0 },
+                    'layer': { 'U': 0, 'B': 0 },
+                    'social': { 'E': 0, 'I': 0 }
+                };
+
+                answers.forEach(ans => {
+                    if (dimensionVotes[ans.dimensionKey] && dimensionVotes[ans.dimensionKey][ans.letter] !==
+                        undefined) {
+                        dimensionVotes[ans.dimensionKey][ans.letter]++;
+                    }
+                });
+
+                function getWinner(votesObj, tiebreaker) {
+                    const entries = Object.entries(votesObj);
+                    entries.sort((a, b) => b[1] - a[1]);
+                    if (entries[0][1] === entries[1][1]) {
+                        return tiebreaker;
+                    }
+                    return entries[0][0];
+                }
+
+                const waterLetter = getWinner(dimensionVotes['water'], 'F');
+                const styleLetter = getWinner(dimensionVotes['style'], 'A');
+                const layerLetter = getWinner(dimensionVotes['layer'], 'U');
+                const socialLetter = getWinner(dimensionVotes['social'], 'E');
+
+                return {
+                    code: `${waterLetter}-${styleLetter}-${layerLetter}-${socialLetter}`,
+                    letters: [waterLetter, styleLetter, layerLetter, socialLetter],
+                    votes: dimensionVotes
+                };
+            }
+
+            function showResult() {
+                const { code, letters } = computeFinalCode();
+                const fish = fishResults[code];
+
+                if (!fish) {
+                    appContainer.innerHTML = `
+                        <div class="card neutral-accent fade-enter" style="text-align:center;padding:40px;">
+                            <p style="font-size:18px;color:#4a3d28;">哎呀，鱼跑了！<br>请重新测试一下吧</p>
+                            <button class="btn btn-primary" id="btnRetryError" style="margin-top:16px;">🔄 重新测试</button>
+                        </div>
+                    `;
+                    document.getElementById('btnRetryError').addEventListener('click', renderCover);
+                    return;
+                }
+
+                const waterBadgeClass = fish.waterType === 'freshwater' ? 'badge-freshwater' : 'badge-saltwater';
+                const cardAccentClass = fish.waterType === 'freshwater' ? 'freshwater-accent' : 'saltwater-accent';
+                const waterEmoji = fish.waterType === 'freshwater' ? '🏞️' : '🌊';
+
+                const codeTagsHTML = letters.map(letter => {
+                    const tagClass = 'tag-' + letter;
+                    const label = allTagLabels[letter] || letter;
+                    return `<span class="type-code-tag ${tagClass}" data-label="${label}">${letter}</span>`;
+                }).join('');
+
+                const dimensionReadings = letters.map(letter => {
+                    const label = allTagLabels[letter] || letter;
+                    return `<span style="display:inline-block;background:#f5efe0;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;color:#6b4d20;margin:2px 4px;">${label}</span>`;
+                }).join(' ');
+
+                appContainer.innerHTML = `
+                    <div class="card ${cardAccentClass} result-card">
+                        <div class="result-emoji">${fish.emoji}</div>
+                        <span class="result-badge ${waterBadgeClass}">${waterEmoji} ${fish.waterLabel}系列</span>
+                        <h2 class="result-fish-name">${fish.fishName}</h2>
+                        <p class="result-nickname">「${fish.nickname}」</p>
+                        <div class="type-code-row">${codeTagsHTML}</div>
+                        <p style="font-size:12px;color:#8a7a5e;margin-bottom:10px;">你的鱼格密码：${dimensionReadings}</p>
+                        <div class="result-description">
+                            ${fish.description}
+                        </div>
+                        <div class="result-quote">💬 ${fish.quote}</div>
+                        <div class="result-actions">
+                            <button class="btn-share" id="btnShare">📤 分享结果</button>
+                            <button class="btn-retry" id="btnRetry">🔄 重新测试</button>
+                        </div>
+                        <p style="font-size:11px;color:#bfae90;margin-top:14px;">F.B.T.I. 垂钓人格鱼鉴 · 10题深度版</p>
+                    </div>
+                `;
+
+                document.getElementById('btnShare').addEventListener('click', () => {
+                    const shareText =
+                        `🎣 我的垂钓人格是【${fish.fishName}·${fish.nickname}】！\n${fish.quote}\n\n🐟 鱼格密码：${code}\n${fish.description.slice(0, 45)}...\n\n快来测测你是什么鱼！10题深度版更准哦~`;
+                    copyToClipboard(shareText);
+                });
+
+                document.getElementById('btnRetry').addEventListener('click', renderCover);
+            }
+
+            function copyToClipboard(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showToast('✅ 已复制分享文案！快去钓友群炫耀吧');
+                    }).catch(() => {
+                        fallbackCopy(text);
+                    });
+                } else {
+                    fallbackCopy(text);
+                }
+            }
+
+            function fallbackCopy(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.left = '-9999px';
+                textarea.style.top = '-9999px';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('✅ 已复制分享文案！快去钓友群炫耀吧');
+                } catch (e) {
+                    showToast('⚠️ 复制失败，请长按手动复制');
+                }
+                document.body.removeChild(textarea);
+            }
+
+            // ==================== 初始化 ====================
+            renderCover();
+        })();
+    </script>
+</body>
+</html>
